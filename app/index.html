@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CartMath — Black Friday Deal Finder</title>
+<meta name="description" content="Checked Black Friday and Cyber Monday deals with sale price, usual price, discount, store link and price-check time.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <p class="kicker">Black Friday &amp; Cyber Monday · prices checked <span id="checked-at"></span></p>
+      <h1>CartMath</h1>
+      <p class="lede">Every deal below was read at its store or in a source that names the store. The discount is computed from the two printed prices, and each card says plainly whether the cut looks like a real low or routine sale pricing.</p>
+    </div>
+    <dl class="stats" aria-label="Deal summary">
+      <div><dt>Deals checked</dt><dd id="stat-deals">–</dd></div>
+      <div><dt>Stores</dt><dd id="stat-stores">–</dd></div>
+      <div><dt>Average cut</dt><dd id="stat-avg">–</dd></div>
+      <div><dt>Biggest saving</dt><dd id="stat-max">–</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Search and filters">
+    <div class="control control-search">
+      <label for="q">Search products</label>
+      <input id="q" type="search" placeholder="Try “AirPods”, “MacBook”, “TV”…" autocomplete="off">
+    </div>
+    <div class="control">
+      <label for="category">Category</label>
+      <select id="category"></select>
+    </div>
+    <div class="control">
+      <label for="store">Store</label>
+      <select id="store"></select>
+    </div>
+    <div class="control">
+      <label for="mindisc">Minimum discount</label>
+      <select id="mindisc">
+        <option value="0">Any discount</option>
+        <option value="20">20% or more</option>
+        <option value="30">30% or more</option>
+        <option value="40">40% or more</option>
+        <option value="50">50% or more</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="score">Best deal score</option>
+        <option value="pct">Biggest % off</option>
+        <option value="saving">Biggest $ saving</option>
+        <option value="price">Lowest price</option>
+      </select>
+    </div>
+    <div class="control control-verdict">
+      <span class="control-label" id="verdict-label">Deal signal</span>
+      <div class="chips" role="group" aria-labelledby="verdict-label">
+        <button type="button" class="chip is-on" data-verdict="all">All</button>
+        <button type="button" class="chip" data-verdict="low">New low</button>
+        <button type="button" class="chip" data-verdict="strong">Strong</button>
+        <button type="button" class="chip" data-verdict="routine">Routine</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="result-line" id="result-line" role="status"></p>
+
+  <section class="compare" id="compare" aria-label="Same product at more than one store">
+    <h2>Same product, two stores</h2>
+    <div class="compare-grid" id="compare-grid"></div>
+  </section>
+
+  <section aria-label="Deals">
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No deals match those filters. Loosen the discount floor or clear the search.</p>
+  </section>
+
+  <aside class="shortlist" id="shortlist" aria-label="Your shortlist">
+    <h2>Your shortlist <span class="shortlist-count" id="shortlist-count"></span></h2>
+    <p class="shortlist-empty" id="shortlist-empty">Tap “Shortlist” on any deal to keep it here and total the savings.</p>
+    <ul class="shortlist-list" id="shortlist-list"></ul>
+    <p class="shortlist-total" id="shortlist-total" hidden></p>
+  </aside>
+
+  <section class="method" aria-label="How prices were checked">
+    <h2>How to read these prices</h2>
+    <p>“Usual” is the regular or reference price printed beside the sale price by the same source, not a number we invented. Where a store’s own reference price looks generous, the card says so. Prices move during Black Friday week: the check time on each card is when the price was read, and the store link is where to confirm it before you pay.</p>
+  </section>
+</main>
+
+<footer>
+  <p>CartMath lists prices read on 2026-11-27 from store pages and named deal sources. Availability and prices can change; confirm at the store before buying.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
